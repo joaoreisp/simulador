@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StudenIQ - Simulador Eixo Itabuna-Ilhéus</title>
+    <meta name="description" content="Planeje seus gastos universitários nas principais cidades da Região Cacaueira (Itabuna e Ilhéus)." />
+    
+    <!-- 
+      CDN do Tailwind CSS: 
+      Permite usar classes utilitárias (ex: flex, p-4, text-blue-500) sem precisar instalar via npm.
+      Ideal para prototipagem rápida e projetos sem build complexo.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes Google: Inter (Texto padrão) e Poppins (Títulos) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuração Customizada do Tailwind -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            // Define as famílias de fontes importadas acima
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              heading: ['Poppins', 'sans-serif'],
+            },
+            // Paleta de cores personalizada para o tema escuro
+            colors: {
+              dark: {
+                900: '#0b0f19', // Fundo principal
+                800: '#111827', // Fundo de cartões
+                700: '#1f2937', // Bordas
+              },
+              primary: {
+                500: '#3b82f6', // Azul botão
+                600: '#2563eb', // Azul hover
+              }
+            },
+            // Animação de entrada suave (Fade In)
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Estilos globais para garantir o tema escuro */
+      body {
+        background-color: #0b0f19;
+        color: #e2e8f0;
+      }
+      /* Customização da barra de rolagem (Scrollbar) para combinar com o tema */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05); 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2); 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.3); 
+      }
+    </style>
+    
+    <!-- 
+      IMPORTMAP:
+      Isso é crucial para rodar React direto no navegador sem Webpack/Vite.
+      Mapeia os nomes dos pacotes (ex: "react") para URLs de CDN.
+    -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+        "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6"
+      }
+    }
+    </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <!-- Onde o React vai "montar" a aplicação (veja index.tsx) -->
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
